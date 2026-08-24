@@ -1,0 +1,2 @@
+def autenticacaoDoisFatores():
+    return

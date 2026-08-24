@@ -1,0 +1,2 @@
+def sistemaReciclagem():
+    return

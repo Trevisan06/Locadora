@@ -1,0 +1,2 @@
+def metasAmbientais():
+    return

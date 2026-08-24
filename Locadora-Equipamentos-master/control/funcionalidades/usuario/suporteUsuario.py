@@ -1,0 +1,2 @@
+def suporteUsuario():
+    return

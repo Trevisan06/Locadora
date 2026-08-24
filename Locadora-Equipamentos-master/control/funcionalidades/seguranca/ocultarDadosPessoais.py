@@ -1,0 +1,2 @@
+def ocultarDadosPessoais():
+    return

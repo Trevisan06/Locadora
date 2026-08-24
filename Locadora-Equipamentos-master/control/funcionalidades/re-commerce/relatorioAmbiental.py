@@ -1,0 +1,2 @@
+def relatorioAmbiental():
+    return

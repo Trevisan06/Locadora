@@ -1,0 +1,2 @@
+def anunciarProduto():
+    return

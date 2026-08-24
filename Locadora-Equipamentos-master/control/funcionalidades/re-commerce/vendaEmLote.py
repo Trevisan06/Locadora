@@ -1,0 +1,2 @@
+def vendaEmLote():
+    return

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>victor</title>
+    <style>
+        table {border-collapse :collapse;margin-bottom: 30px;}
+        th,td {border: 1px solid #ccc ; padding: 8px 12px; text-align: left;}
+        th{background: #f0f0f0 ;}
+    </style>
+</head>
+<body>
+    <h1>aluguel</h1>
+    <table id="tabela-aluguel">   
+        <thead>
+            <tr>
+                <th>id_aluguel</th>
+                <th>data_inicio</th>
+                <th>data_fim</th>
+                <th>valor_locacao</th>
+                <th>status_contrato</th>
+            </tr>
+        </thead>
+    </table>
+
+
+    <h1>manutencao</h1>
+    <table id="tabela-manutencao">   
+        <thead>
+            <tr>
+                <th>id_manutencao</th>
+                <th>data_manutencao=</th>
+                <th>tipo_servico</th>
+                <th>custo</th>
+                <th>status_tecnico</th>
+            </tr>   
+    </table>    
+
+
+    <h1>vendedor</h1>
+    <table id="tabela-vendedor">   
+        <thead>
+            <tr>
+                <th>id_vendedor</th>
+                <th>razao_social=</th>
+                <th>cnpj</th>
+                <th>telefone</th>
+                <th>endereco=</th>
+            </tr>   
+    </table>     
+    
+    
+    <script>
+        const API_URL = "http://127.0.0.1:8000" 
+        async function  aluguel(){
+            const resposta = await fetch(`${API_URL}/aluguel`);
+            const dados = await resposta.json();
+            const corpo = document.querySelector("#tabela-aluguel")
+            
+         
+            
+                for (let i = 0; i < dados.length; i++) {
+                const aluguels =dados[i];
+                corpo.insertAdjacentHTML ("beforeend",
+                    `<tr>
+                    <td>${aluguels.id_aluguel}</td>
+                    <td>${aluguels.data_inicio}</td>
+                    <td>${aluguels.data_fim}</td>
+                    <td>${aluguels.valor_locacao}</td>
+                    <td>${aluguels.status_contrato}</td>
+                    `);  
+                    }
+            }
+        
+        aluguel()
+
+        //Manutencao
+   async function  manutencao(){
+            const resposta = await fetch(`${API_URL}/aluguel`);
+            const dados = await resposta.json();
+            const corpo = document.querySelector("#tabela-manutencao")
+            
+         
+            
+                for (let i = 0; i < dados.length; i++) {
+                const manutencaos =dados[i];
+                corpo.insertAdjacentHTML ("beforeend",
+                    `<tr>
+                    <td>${manutencaos.id_aluguel}</td>
+                    <td>${manutencaos.data_inicio}</td>
+                    <td>${manutencaos.data_fim}</td>
+                    <td>${manutencaos.valor_locacao}</td>
+                    <td>${manutencaos.status_contrato}</td>
+                    `);  
+                    }
+            }
+        
+        manutencao()
+    </script>
+</body>
+
+
+</html>
+

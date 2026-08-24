@@ -1,0 +1,2 @@
+def historicoDeAcesso():
+    return

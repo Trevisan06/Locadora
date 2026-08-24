@@ -1,0 +1,2 @@
+def historicoAluguel():
+    return
